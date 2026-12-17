@@ -25,7 +25,7 @@ export const WEDDING_DATA = {
   links: {
     publicInvitationUrl:
       (import.meta as unknown as { env?: Record<string, string | undefined> }).env
-        ?.VITE_PUBLIC_INVITATION_URL || '',
+        ?.VITE_PUBLIC_INVITATION_URL || 'https://rishiraj-ayushi-wedding.vercel.app/invitation',
     weddingDirections: 'https://maps.app.goo.gl/j6hYtDn6MV63Jokv5',
     calendarIcs: '/rishiraj-ayushi-wedding.ics',
     itineraryImage: '/assets/rishiraj-ayushi-weekend-itinerary.jpg',
