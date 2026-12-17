@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Rishiraj and Ayushi//Wedding Invitation//EN
+BEGIN:VEVENT
+UID:the-wedding-20270213T103000Z@rishiraj-ayushi-wedding.rishiraj-sol-9730
+ .chatgpt.site
+DTSTAMP:20261211T050226Z
+DTSTART:20270213T103000Z
+SUMMARY:Wedding of Rishiraj & Ayushi
+LOCATION:Raghav Farm\, Chandkheda\, Ahmedabad
+DESCRIPTION:Wedding ceremony at 4:00 PM IST onwards.\nDirections: https://
+ maps.app.goo.gl/j6hYtDn6MV63Jokv5
+URL:https://maps.app.goo.gl/j6hYtDn6MV63Jokv5
+END:VEVENT
+END:VCALENDAR
