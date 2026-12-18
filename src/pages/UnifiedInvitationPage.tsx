@@ -11,6 +11,7 @@ import {
   MapPin,
   MessageCircle,
   Pause,
+  Phone,
   Play,
   Sparkles,
   Volume2,
@@ -109,6 +110,10 @@ export function UnifiedInvitationPage() {
 
   const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
     `You're invited to The Wedding Celebration of ${WEDDING_DATA.couple.groom} & ${WEDDING_DATA.couple.bride} — Two Hearts, One Forever. 12–14 February 2027 in Ahmedabad, Gujarat. View our digital invitation & wedding film: ${invitationUrl}`
+  )}`;
+
+  const contactWhatsappUrl = `https://wa.me/918780601625?text=${encodeURIComponent(
+    'Hello Rishiraj! I have a question regarding your wedding celebrations. Could you please help me?'
   )}`;
 
   const togglePlay = async () => {
@@ -703,6 +708,58 @@ export function UnifiedInvitationPage() {
               </p>
             </div>
           </div>
+        </section>
+
+        {/* 6. CONTACT RISHIRAJ */}
+        <section
+          id="invitation-contact"
+          aria-labelledby="invitation-contact-title"
+          className="relative isolate scroll-mt-20 px-5 py-16 sm:px-8 sm:py-24"
+        >
+          <CinematicSectionSeam className="mb-12" />
+
+          <CinematicReveal className="foil-frame relative mx-auto max-w-3xl bg-[#16070D]/85 px-6 py-12 text-center backdrop-blur-md sm:px-12 sm:py-16">
+            <OrnamentalCorners />
+
+            <div className="relative z-10 mx-auto max-w-xl space-y-5">
+              <p className="eyebrow text-[#D6B477]">Guest Concierge · Direct Assistance</p>
+              <h2
+                id="invitation-contact-title"
+                className="font-serif-editorial text-4xl font-normal tracking-tight text-[#FFF8ED] sm:text-5xl"
+              >
+                Contact Rishiraj
+              </h2>
+              <RoyalFiligreeDivider />
+              <p className="text-base leading-relaxed text-[#F7EBD9]/90 sm:text-lg">
+                Have questions or need assistance with the wedding celebrations? Feel free to
+                contact Rishiraj. We&apos;re happy to help!
+              </p>
+              <p className="text-sm font-medium tracking-[0.14em] text-[#EED4A4]">
+                +91 8780601625
+              </p>
+
+              <div className="flex flex-col items-stretch justify-center gap-3 pt-2 sm:flex-row sm:items-center">
+                <a
+                  href="tel:+918780601625"
+                  aria-label="Call Rishiraj at +91 8780601625"
+                  className="btn-gold w-full sm:w-auto"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  CALL RISHIRAJ
+                </a>
+                <a
+                  href={contactWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp Rishiraj at +91 8780601625"
+                  className="btn-ghost-gold w-full sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WHATSAPP RISHIRAJ
+                </a>
+              </div>
+            </div>
+          </CinematicReveal>
         </section>
       </main>
 

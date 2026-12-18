@@ -1,5 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { MusicProvider } from './components/layout/MusicController';
 import { HomePage } from './pages/HomePage';
 
 const EngagementPage = lazy(() =>
@@ -28,19 +29,21 @@ const UnifiedInvitationPage = lazy(() =>
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Suspense fallback={<div className="min-h-screen bg-[#15080D]" />}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/preview-hero" element={<HeroPreviewPage />} />
-          <Route path="/guest-guide" element={<GuestGuidePage />} />
-          <Route path="/save-the-date" element={<SaveTheDatePage />} />
-          <Route path="/wedding-film" element={<WeddingFilmPage />} />
-          <Route path="/invitation" element={<UnifiedInvitationPage />} />
-          <Route path="/engagement" element={<EngagementPage />} />
-          <Route path="/engagement/*" element={<EngagementPage />} />
-        </Routes>
-      </Suspense>
-    </BrowserRouter>
+    <MusicProvider>
+      <BrowserRouter>
+        <Suspense fallback={<div className="min-h-screen bg-[#15080D]" />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/preview-hero" element={<HeroPreviewPage />} />
+            <Route path="/guest-guide" element={<GuestGuidePage />} />
+            <Route path="/save-the-date" element={<SaveTheDatePage />} />
+            <Route path="/wedding-film" element={<WeddingFilmPage />} />
+            <Route path="/invitation" element={<UnifiedInvitationPage />} />
+            <Route path="/engagement" element={<EngagementPage />} />
+            <Route path="/engagement/*" element={<EngagementPage />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </MusicProvider>
   );
 }

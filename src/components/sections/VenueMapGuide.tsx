@@ -12,7 +12,7 @@ export function VenueMapGuide() {
     <section
       id="venues"
       aria-labelledby="venues-title"
-      className="surface-burgundy-brocade relative isolate overflow-x-clip border-y border-[#D6B477]/40 px-5 py-16 text-[#FFF8ED] sm:px-8 sm:py-24"
+      className="surface-burgundy-brocade relative isolate overflow-x-clip border-y border-[#D6B477]/40 px-5 pt-16 pb-12 text-[#FFF8ED] sm:px-8 sm:pt-20 sm:pb-14"
     >
       <AmbientLightGlow />
       <div className="mx-auto max-w-6xl space-y-8 sm:space-y-10">

@@ -16,48 +16,65 @@ export function GalleryShowcase() {
     <section
       id="photo-gallery"
       aria-labelledby="photo-gallery-title"
-      className="relative isolate space-y-10 overflow-hidden bg-[#1B0D14] px-5 py-16 text-[#FFF8ED] sm:space-y-12 sm:px-8 sm:py-24"
+      className="relative isolate overflow-x-clip bg-[#1B0D14] px-5 pt-8 pb-12 text-[#FFF8ED] sm:px-8 sm:pt-10 sm:pb-16"
     >
-      <ParallaxBackdrop
-        src={WEDDING_DATA.backdrops.galleryHome}
-        width={1600}
-        height={900}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(27,13,20,0.86)_0%,rgba(27,13,20,0.52)_45%,rgba(27,13,20,0.92)_100%)]"
-      />
-      <AmbientLightGlow />
-      <GoldenDustMotes />
-
-      <CinematicSectionSeam />
-
-      {/* Approved HF-02 Floral Horizontal Divider */}
-      <CinematicReveal className="flex justify-center">
-        <img
-          src="/assets/decor/hf-02-floral-divider.png"
-          alt=""
-          aria-hidden="true"
-          className="h-auto w-full max-w-2xl object-contain"
+      {/* Clipped backdrop & ambient layers (isolated from content spacing) */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <ParallaxBackdrop
+          src={WEDDING_DATA.backdrops.galleryHome}
+          width={1600}
+          height={900}
         />
-      </CinematicReveal>
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(27,13,20,0.88)_0%,rgba(27,13,20,0.54)_45%,rgba(27,13,20,0.92)_100%)]" />
+        <AmbientLightGlow />
+        <GoldenDustMotes />
+      </div>
 
-      <CinematicReveal>
-        <header className="mx-auto max-w-2xl space-y-3 text-center">
-          <p className="eyebrow text-[#D6B477]">Photo Gallery</p>
-          <h2
-            id="photo-gallery-title"
-            className="font-serif-editorial text-4xl font-normal tracking-tight text-[#FFF8ED] sm:text-6xl"
+      <div className="relative z-10 mx-auto max-w-6xl space-y-6 sm:space-y-8">
+        <CinematicSectionSeam />
+
+        {/* Approved HF-02 Floral Horizontal Divider */}
+        <CinematicReveal className="flex justify-center">
+          <img
+            src="/assets/decor/hf-02-floral-divider.png"
+            alt=""
+            aria-hidden="true"
+            className="h-auto w-full max-w-2xl object-contain"
+          />
+        </CinematicReveal>
+
+        <CinematicReveal>
+          <header className="mx-auto max-w-2xl space-y-2 text-center">
+            <p className="eyebrow text-[#D6B477]">Photo Gallery</p>
+            <h2
+              id="photo-gallery-title"
+              className="font-serif-editorial text-4xl font-normal tracking-tight text-[#FFF8ED] sm:text-6xl"
+            >
+              Engagement &amp; Pre-Wedding
+            </h2>
+          </header>
+        </CinematicReveal>
+
+        {/* Pre-Wedding Bar (First in Gallery Order, compact footprint) */}
+        <section
+          aria-labelledby="album-pre-wedding"
+          className="flex flex-wrap items-center justify-between gap-2 border border-[#D6B477]/40 bg-[#240611]/88 px-5 py-3.5 backdrop-blur-md sm:px-6"
+        >
+          <h3
+            id="album-pre-wedding"
+            className="font-serif-editorial text-xl font-normal text-[#FFF8ED] sm:text-2xl"
           >
-            Engagement &amp; Pre-Wedding
-          </h2>
-        </header>
-      </CinematicReveal>
+            Pre-Wedding
+          </h3>
+          <p className="text-xs uppercase tracking-[0.16em] text-[#EED4A4]/85">
+            Photos coming soon
+          </p>
+        </section>
 
-      <PortraitSequence />
+        {/* Engagement Photo Sequence */}
+        <PortraitSequence />
 
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8">
-        {/* Our Engagement Teaser */}
+        {/* Our Engagement Album */}
         <section
           aria-labelledby="engagement-preview-title"
           className="foil-frame relative space-y-6 bg-[#240611]/88 p-6 backdrop-blur-md sm:p-8"
@@ -74,7 +91,7 @@ export function GalleryShowcase() {
               to="/engagement"
               className="text-xs font-semibold uppercase tracking-[0.15em] text-[#D6B477] underline underline-offset-4 hover:text-[#EED4A4]"
             >
-              Browse all 18 photos
+              View all photos
             </Link>
           </div>
 
@@ -105,20 +122,6 @@ export function GalleryShowcase() {
               </motion.li>
             ))}
           </ul>
-        </section>
-
-        {/* Pre-Wedding Placeholder (Honest Reference State) */}
-        <section
-          aria-labelledby="album-pre-wedding"
-          className="mx-auto w-full max-w-md border border-[#D6B477]/45 bg-[#240611]/88 px-6 py-8 text-center backdrop-blur-md"
-        >
-          <h3
-            id="album-pre-wedding"
-            className="font-serif-editorial text-2xl font-normal text-[#FFF8ED] sm:text-3xl"
-          >
-            Pre-Wedding
-          </h3>
-          <p className="mt-2 text-sm tracking-wide text-[#F7EBD9]/85">Photos coming soon.</p>
         </section>
       </div>
     </section>

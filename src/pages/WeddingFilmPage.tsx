@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ArrowRight, RotateCcw, SkipForward } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { MusicController } from '../components/layout/MusicController';
 import { FallingPetals } from '../components/decor/AmbientDecor';
 import { MandalaMedallion, RoyalFiligreeDivider } from '../components/decor/RoyalMotifs';
 
@@ -181,8 +180,6 @@ export function WeddingFilmPage() {
         </Link>
 
         <div className="flex items-center gap-2.5">
-          <MusicController />
-
           {!isFinal && !reducedMotion && (
             <button
               type="button"

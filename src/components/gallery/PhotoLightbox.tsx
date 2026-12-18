@@ -73,9 +73,6 @@ export function PhotoLightbox({
             {/* Top Toolbar */}
             <div className="flex items-center justify-between gap-4">
               <p aria-live="polite" className="text-xs text-[#EED4A4] sm:text-sm">
-                <span className="mr-2 font-semibold text-[#D6B477]">
-                  {currentIndex + 1} / {photos.length}
-                </span>
                 {photo.alt}
               </p>
               <button

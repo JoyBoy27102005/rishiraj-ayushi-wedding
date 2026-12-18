@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { WEDDING_DATA } from '../../data/weddingData';
-import { MusicController } from './MusicController';
 
 interface SiteHeaderProps {
   hiddenByOpening?: boolean;
@@ -104,8 +103,6 @@ export function SiteHeader({ hiddenByOpening = false }: SiteHeaderProps) {
         </nav>
 
         <div className="flex items-center gap-2.5">
-          <MusicController />
-
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}

@@ -21,20 +21,30 @@ export function PortraitSequence() {
       const imgs = photoRefs.current.filter(Boolean) as HTMLImageElement[];
       if (imgs.length < 3) return;
 
-      gsap.set(imgs[1], { opacity: 0 });
-      gsap.set(imgs[2], { opacity: 0 });
+      gsap.set(imgs[0], { autoAlpha: 1, scale: 1 });
+      gsap.set(imgs[1], { autoAlpha: 0, scale: 1.02 });
+      gsap.set(imgs[2], { autoAlpha: 0, scale: 1.02 });
+
+      const scrollDistance = window.innerWidth < 640 ? 420 : 560;
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: 'top 75%',
-          end: 'bottom 25%',
-          scrub: true,
+          start: 'top top+=84',
+          end: `+=${scrollDistance}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.3,
+          anticipatePin: 1,
         },
       });
 
-      tl.to(imgs[1], { opacity: 1, duration: 0.45, ease: 'none' }, 0.1)
-        .to(imgs[2], { opacity: 1, duration: 0.45, ease: 'none' }, 0.55);
+      // Strict non-overlapping sequence: only one photograph is visible at any scroll position.
+      tl.to(imgs[0], { autoAlpha: 0, duration: 0.08, ease: 'power1.in' }, 0.22)
+        .to(imgs[1], { autoAlpha: 1, scale: 1, duration: 0.1, ease: 'power1.out' }, 0.3)
+        .to(imgs[1], { autoAlpha: 0, duration: 0.08, ease: 'power1.in' }, 0.62)
+        .to(imgs[2], { autoAlpha: 1, scale: 1, duration: 0.1, ease: 'power1.out' }, 0.7)
+        .to({}, { duration: 0.2 }, 0.8);
     }, containerRef);
 
     return () => ctx.revert();
@@ -48,7 +58,7 @@ export function PortraitSequence() {
     >
       <div className="foil-frame relative bg-[#240611]/95">
         <OrnamentalCorners className="z-10 text-[#D6B477]" />
-        <div className="relative grid aspect-square max-h-[66svh] w-full overflow-hidden bg-[#1A0810] sm:aspect-video">
+        <div className="relative grid aspect-[4/3] max-h-[62svh] w-full overflow-hidden bg-[#1A0810] sm:aspect-video">
           {PORTRAIT_SEQUENCE_PHOTOS.map((photo, index) => (
             <img
               key={photo.id}
@@ -57,14 +67,13 @@ export function PortraitSequence() {
               }}
               src={photo.full}
               srcSet={`${photo.thumb} 640w, ${photo.full} 1920w`}
-              sizes="(max-width: 640px) 92vw, 62rem"
+              sizes="(max-width: 640px) 92vw, 64rem"
               width={1920}
               height={1080}
               alt={photo.alt}
-              loading="lazy"
               decoding="async"
               style={{ objectPosition: photo.focus ?? 'center' }}
-              className={`col-start-1 row-start-1 h-full w-full object-cover ${
+              className={`col-start-1 row-start-1 h-full w-full object-cover will-change-[opacity,transform] ${
                 reducedMotion && index > 0 ? 'hidden' : ''
               }`}
             />
